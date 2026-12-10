@@ -1,5 +1,6 @@
 const NotesModel = require("../models/notes.model");
 
+// For creating new data
 const createNotesController = async (req, res) => {
     try {
             let body = req.body;
@@ -20,6 +21,7 @@ const createNotesController = async (req, res) => {
     }
 }
 
+// For get all data
 const getAllNotesController = async (req, res) => {
     try {
         const allNotes = await NotesModel.find();
@@ -34,6 +36,7 @@ const getAllNotesController = async (req, res) => {
     }
 }
 
+// For get single data
 const getSingleNoteController = async (req, res) => {
     try {
         let noteId = req.params.id;
@@ -49,6 +52,7 @@ const getSingleNoteController = async (req, res) => {
     }
 };
 
+// For put
 const updateNotesController = async(req, res) => {
     try {
         let noteId = req.params.id;
@@ -59,6 +63,25 @@ const updateNotesController = async(req, res) => {
             message: "Note updated successfully",
             data: updatedNote
         })
+    } catch(error) {
+        return res.status(500).json({
+            message: "Internal server error"
+        });
+    }
+};
+
+// For patch
+const singleEntityUpdateController = async(req, res) => {
+    try {
+        let noteId = req.params.id;
+        let body = req.body;
+
+        let updatedNote = NotesModel.findByIdAndUpdate(noteId, body, {new:true});
+
+        return res.status(200).json({
+            message: "Note updated successfully",
+            data: updatedNote
+        });
     } catch(error) {
         return res.status(500).json({
             message: "Internal server error"
@@ -81,4 +104,4 @@ const deleteNoteController = async(req, res) => {
     }
 };
 
-module.exports = { createNotesController, getAllNotesController, getSingleNoteController, updateNotesController, deleteNoteController }; 
+module.exports = { createNotesController, getAllNotesController, getSingleNoteController, updateNotesController, deleteNoteController, singleEntityUpdateController }; 
